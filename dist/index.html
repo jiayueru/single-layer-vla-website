@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A layer-wise study of vision-language-action adaptation in online reinforcement learning.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Single-Layer VLA Adaptation in Online Reinforcement Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner"><a class="nav-logo" href="#top">Single-Layer VLA</a><div class="nav-links"><a href="#rollouts">Rollouts</a><a href="#abstract">Abstract</a><a href="#layer-study">Layer Study</a><a href="#ablation">Ablation</a><a href="#real-robot">Real Robot</a><a href="#method">Method</a><a href="#bibtex">BibTeX</a></div></div>
+  </nav>
+
+  <header id="top" class="hero"><div class="container">
+    <h1><span class="title-brand">Single-Layer VLA</span>: Layer-Wise Adaptation for<br class="desktop-break"> Online Reinforcement Learning</h1>
+    <div class="authors">Authors to be confirmed</div>
+    <div class="affiliations">Affiliations to be confirmed</div>
+    <div class="draft-label">Working title · Research in progress</div>
+    <div class="links" aria-label="Research links"><span class="link-btn disabled" aria-label="Paper coming soon"><span aria-hidden="true">▤</span> Paper</span><span class="link-btn disabled" aria-label="arXiv coming soon"><span aria-hidden="true">▦</span> arXiv</span><span class="link-btn disabled" aria-label="Code coming soon"><span aria-hidden="true">‹›</span> Code</span></div>
+  </div></header>
+
+  <main>
+    <section id="rollouts" class="section first-section"><div class="container">
+      <div class="section-head"><h2>Policy Rollouts</h2><p>Reference trajectories from five LIBERO tasks and an excerpt from a real-robot full fine-tuning evaluation.</p><p class="disclaimer">The simulation videos are reference trajectories for attention analysis; they are not evidence of single-layer success. Real-robot footage is full fine-tuning, not single-layer adaptation.</p></div>
+      <div class="video-grid">
+        <figure class="video-card"><video autoplay muted loop playsinline controls preload="metadata"><source src="assets/task02.mp4" type="video/mp4"></video><figcaption><strong>Task 2 · Bowl in drawer</strong><span>Simulation reference</span></figcaption></figure>
+        <figure class="video-card"><video autoplay muted loop playsinline controls preload="metadata"><source src="assets/task28.mp4" type="video/mp4"></video><figcaption><strong>Task 28 · Close drawer</strong><span>Simulation reference</span></figcaption></figure>
+        <figure class="video-card"><video autoplay muted loop playsinline controls preload="metadata"><source src="assets/task29.mp4" type="video/mp4"></video><figcaption><strong>Task 29 · Bowl in drawer</strong><span>Simulation reference</span></figcaption></figure>
+        <figure class="video-card"><video autoplay muted loop playsinline controls preload="metadata"><source src="assets/task60.mp4" type="video/mp4"></video><figcaption><strong>Task 60 · Bowl on tray</strong><span>Simulation reference</span></figcaption></figure>
+        <figure class="video-card"><video autoplay muted loop playsinline controls preload="metadata"><source src="assets/task79.mp4" type="video/mp4"></video><figcaption><strong>Task 79 · Book in caddy</strong><span>Simulation reference</span></figcaption></figure>
+        <figure class="video-card"><video autoplay muted loop playsinline controls preload="metadata" poster="assets/robot-poster.png"><source src="assets/robot-eval.m4v" type="video/mp4"></video><figcaption><strong>Real Robot</strong><span>Full fine-tuning · excerpt</span></figcaption></figure>
+      </div>
+    </div></section>
+
+    <section id="abstract" class="section section-tinted"><div class="container narrow"><div class="section-head"><h2>Abstract</h2><p>A layer-wise investigation of VLA adaptation in online RL.</p></div><p class="body-copy">Does effective online adaptation require updating an entire vision-language-action model? We investigate this question within an EXPO-FT off-policy reinforcement learning framework, restricting updates to one Transformer block in the base VLA at a time while keeping the remaining base model frozen. The edit policy and critic continue to train as part of the online learning system.</p><p class="body-copy">Preliminary results in the manuscript suggest that several later layers can approach the performance of a full fine-tuning baseline. We also study module-level ablations, training dynamics, computational cost, and the transition from simulation to real-world manipulation. Final numerical results and evaluation details are being consolidated.</p></div></section>
+
+    <section id="layer-study" class="section"><div class="container"><div class="section-head"><h2>Layer-Wise Study</h2><p>Compare single-layer adaptation across the Gemma backbone and the Action Expert.</p></div><div class="study-panel"><div class="study-buttons" role="group" aria-label="Choose adaptation target"><button class="study-tab active" data-stack="gemma" aria-pressed="true">Gemma</button><button class="study-tab" data-stack="action" aria-pressed="false">Action Expert</button></div><div class="study-grid"><div><p class="study-kicker">ADAPTATION TARGET</p><h3 id="stack-title">Gemma backbone</h3><p id="stack-description">One Transformer block in the multimodal backbone is trained; the Action Expert and the remaining base VLA parameters stay frozen.</p></div><div class="study-metric"><strong>18</strong><span>candidate layers</span></div><div class="study-metric"><strong id="stack-params">110.10M</strong><span>trainable parameters per block*</span></div></div><p class="study-note">* Counts are for the selected base VLA block in the current manuscript and exclude auxiliary EXPO-FT networks. Frozen layers still participate in computation. Figures, seed aggregation and efficiency measurements are being verified.</p></div></div></section>
+
+    <section id="ablation" class="section section-tinted"><div class="container"><div class="section-head"><h2>Module Ablation</h2><p>Investigating which parts of a selected Transformer block contribute to adaptation.</p></div><div class="module-grid"><div class="module-card"><span>01</span><h3>Attention</h3><p>Attention projection parameters within the selected layer.</p></div><div class="module-card"><span>02</span><h3>Feed-forward</h3><p>Feed-forward network parameters within the selected layer.</p></div><div class="module-card"><span>03</span><h3>Normalization</h3><p>Layer normalization and adaptive normalization parameters.</p></div></div><p class="figure-note">Ablation definitions, completed runs, and quantitative comparisons will be added after verification.</p></div></section>
+
+    <section id="real-robot" class="section"><div class="container narrow"><div class="section-head"><h2>Real-Robot Evaluation</h2><p>Studying whether layer-wise adaptation transfers from simulation to physical manipulation.</p></div><div class="robot-video"><video muted loop playsinline controls preload="metadata" poster="assets/robot-poster.png"><source src="assets/robot-eval.m4v" type="video/mp4"></video><div class="robot-caption">Full fine-tuning evaluation · illustrative 12-second excerpt</div></div><p class="figure-note">The shown clip is full fine-tuning. Single-layer robot rollouts, task descriptions and quantitative results remain to be confirmed.</p></div></section>
+
+    <section id="method" class="section section-tinted"><div class="container"><div class="section-head"><h2>Method</h2><p>Online learning framework and the single-layer adaptation protocol.</p></div><figure class="method-figure"><img src="assets/method.png" alt="Overview of EXPO-FT online reinforcement learning, single-layer updates, and layer modules"><figcaption>Overview of the current layer-wise adaptation study.</figcaption></figure><div class="method-text"><p>The study keeps the original VLA architecture intact and selects one Transformer block for training.</p><ul><li><strong>Online RL framework.</strong> A base VLA proposes action chunks; an edit policy refines candidates and a critic helps select actions.</li><li><strong>Single-layer updates.</strong> One Gemma or Action Expert block is trainable, with all other base VLA parameters frozen.</li><li><strong>Module analysis.</strong> Attention, feed-forward, and normalization parameter groups are examined within a selected block.</li></ul><p class="method-footnote">The base VLA uses its flow-matching objective on replay data. The critic loss is not backpropagated through the VLA sampler.</p></div></div></section>
+
+    <section id="bibtex" class="section"><div class="container narrow"><div class="section-head"><h2>BibTeX</h2><p>Citation information will be added when the paper details are finalized.</p></div><div class="citation-placeholder">Paper title, author list, publication venue, and citation coming soon.</div></div></section>
+  </main>
+  <footer><div class="container">Single-Layer VLA project page · Draft <span>Layout inspired by <a href="https://pd-perry.github.io/expo-ft/" target="_blank" rel="noopener noreferrer">EXPO-FT</a></span></div></footer>
+</body>
+</html>
