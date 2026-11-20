@@ -62,21 +62,3 @@ attentionMap.addEventListener('click', event => {
   attentionInfo.textContent = `${attentionGroups[column]} · ${layer === null ? 'Full FT' : `${row.name} updated layer ${layer}`} · measured layer ${measured}`;
 });
 
-const pipelineDescriptions = {
-  vla:'The pretrained VLA proposes action chunks and learns from replayed actions through flow matching. One selected transformer block is updated.',
-  edit:'The edit policy produces residual corrections to VLA action proposals.',
-  critic:'The critic estimates candidate action values, helping the system select an action for execution.',
-  environment:'The selected action is executed, producing the observations and reward used for online learning.',
-  replay:'The replay buffer stores collected experience for VLA, edit policy, and critic updates.'
-};
-const pipelineButtons = [...document.querySelectorAll('[data-stage]')];
-const pipelineDetail = document.querySelector('.pipeline-detail');
-function showPipelineStage(stage) {
-  pipelineDetail.textContent = pipelineDescriptions[stage];
-  pipelineButtons.forEach(button => {
-    const selected = button.dataset.stage === stage;
-    button.classList.toggle('pipeline-selected', selected);
-    if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', String(selected));
-  });
-}
-pipelineButtons.forEach(button => button.addEventListener('click', () => showPipelineStage(button.dataset.stage)));
