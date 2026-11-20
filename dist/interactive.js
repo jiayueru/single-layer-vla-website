@@ -117,4 +117,26 @@ function renderLayerChart(detail) {
   });
   chart.append(legend,svg);
 }
-document.querySelectorAll('.layer-detail').forEach(detail=>detail.addEventListener('toggle',()=>{if(detail.open)renderLayerChart(detail);}));
+const layerIndex = document.getElementById('layer-index');
+const layerComparison = document.querySelector('.layer-comparison');
+function showLayerComparison() {
+  layerComparison.replaceChildren();
+  ['2','28','29','60','79'].forEach(task => {
+    const panel = document.createElement('article');
+    panel.className = 'layer-task layer-comparison-panel';
+    panel.dataset.task = task;
+    const heading = document.createElement('h4');
+    heading.textContent = `Task ${task}`;
+    const detail = document.createElement('div');
+    detail.className = 'layer-detail';
+    detail.dataset.layer = layerIndex.value;
+    const chart = document.createElement('div');
+    chart.className = 'layer-chart';
+    detail.appendChild(chart);
+    panel.append(heading, detail);
+    layerComparison.appendChild(panel);
+    renderLayerChart(detail);
+  });
+}
+layerIndex.addEventListener('change', showLayerComparison);
+showLayerComparison();
