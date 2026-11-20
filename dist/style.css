@@ -27,5 +27,5 @@
 .layer-curves-explorer{max-width:1120px;border:0;padding:0;background:transparent}.layer-original{display:flex;align-items:center;gap:8px;overflow-x:auto}.layer-original>span{writing-mode:vertical-rl;transform:rotate(180deg);font:16px "DejaVu Sans Mono",monospace;color:#222;white-space:nowrap}.layer-original img{display:block;width:100%;min-width:900px;height:auto}
 
 /* A soft green background for the cross-architecture comparison. */
-#cross-model .original-interactive{background:#f0f7f1;border-radius:10px;padding:18px 20px}
+#cross-model .original-interactive{background:#f0f7f1;border-radius:10px;box-shadow:0 0 0 18px #f0f7f1}
 #cross-model .original-plot svg path[fill="#ffffff"]{fill:#f0f7f1}
