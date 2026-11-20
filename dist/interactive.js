@@ -11,6 +11,10 @@ function matchColor(element, color) {
 plots.forEach(plot => {
   const buttons = [...plot.querySelectorAll('button[data-color]')];
   const graphics = [...plot.querySelectorAll('.original-plot path,.original-plot polygon,.original-plot polyline,.original-plot use')];
+  graphics.forEach(element => {
+    const method = buttons.find(button => matchColor(element, button.dataset.color));
+    if (method) { element.style.cursor = 'pointer'; element.addEventListener('click', () => method.click()); }
+  });
   buttons.forEach(button => {
     button.addEventListener('click', () => {
       const selected = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.color;
