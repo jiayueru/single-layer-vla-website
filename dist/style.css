@@ -81,3 +81,6 @@
 /* Match the vertical scale of the layer row to the plots above. */
 .layer-original img{width:100%;height:auto;aspect-ratio:2593 / 625;object-fit:fill}
 .layer-original>span{font:16px "DejaVu Sans Mono",monospace}
+
+/* Preserve the original curve proportions and use a consistent axis label. */
+.layer-original{align-items:center}.layer-original-body{flex:1;min-width:900px}.layer-plot-crop{width:100%;aspect-ratio:2593 / 372;overflow:hidden}.layer-original .layer-plot-crop img{display:block;width:100%;min-width:0;height:auto;aspect-ratio:auto;object-fit:initial}.layer-axis-title{text-align:center;margin:8px 0 12px;font:16px/1.35 "DejaVu Sans Mono",monospace;color:#222}.layer-original-legend{display:flex;justify-content:center;gap:30px;font:14px/1.4 "DejaVu Sans Mono",monospace;color:#222}.layer-original-legend span{display:inline-flex;align-items:center;gap:7px}.layer-original-legend i{display:inline-block;width:26px;border-top:2px solid var(--line)}.layer-original-legend i.dashed{border-top-style:dashed}
