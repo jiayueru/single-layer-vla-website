@@ -55,3 +55,8 @@
 @media(max-width:800px){.section{padding:42px 0}.layer-explorer-head{flex-wrap:wrap}.robot-final-legend{gap:10px 16px}.research-figure figcaption{text-align:center}}
 @media(max-width:480px){.curve-legend{gap:5px}.curve-legend button{font-size:13px;padding:7px 9px}.layer-curves-explorer{padding:0}.layer-explorer-head{align-items:flex-start}.section-head h2{font-size:25px}}
 .robot-final-chart svg{font-family:"DejaVu Sans Mono",monospace}
+
+/* A neutral background keeps the model-comparison plots easy to read. */
+#cross-model{background:#fafbf9}
+#cross-model .original-plot svg path[fill="#ffffff"]{fill:#fafbf9}
+#cross-model .curve-legend button[aria-pressed=true]{background:#eaf2eb}
