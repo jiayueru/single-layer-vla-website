@@ -74,3 +74,6 @@
 #real-robot .original-plot svg path[fill="#ffffff"],
 #real-robot .robot-final-chart svg > rect[fill="#fff"]{fill:#fafbf9}
 #real-robot .robot-final-chart{max-width:800px}
+
+/* Keep the attention analysis compact while preserving its interaction. */
+.attention-figure{max-width:850px}
