@@ -77,3 +77,7 @@
 
 /* Keep the attention analysis compact while preserving its interaction. */
 .attention-figure{max-width:850px}
+
+/* Match the vertical scale of the layer row to the plots above. */
+.layer-original img{width:100%;height:auto;aspect-ratio:2593 / 625;object-fit:fill}
+.layer-original>span{font:16px "DejaVu Sans Mono",monospace}
