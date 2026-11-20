@@ -63,80 +63,9 @@ attentionMap.addEventListener('click', event => {
 });
 
 
-const layerCurves = JSON.parse(document.getElementById('layer-curve-data').textContent);
-const layerSvgNS = 'http://www.w3.org/2000/svg';
-function layerElement(name, attributes) {
-  const element = document.createElementNS(layerSvgNS, name);
-  Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
-  return element;
-}
-function renderLayerChart(detail) {
-  const task = detail.closest('.layer-task').dataset.task;
-  const curves = layerCurves[task][detail.dataset.layer];
-  const chart = detail.querySelector('.layer-chart');
-  if (chart.dataset.ready) return;
-  chart.dataset.ready = 'true';
-  const legend = document.createElement('div');
-  legend.className = 'layer-legend';
-  const svg = layerElement('svg', {viewBox:'0 0 720 300', role:'img', 'aria-label':`Task ${task}, layer ${detail.dataset.layer} learning curves`});
-  const maxX = Math.max(...curves.flatMap(curve => curve.x));
-  const x = value => 58 + value / maxX * 635;
-  const y = value => 245 - value / 100 * 215;
-  const text = (left, top, label, attributes={}) => {
-    const element = layerElement('text', {x:left, y:top, ...attributes});
-    element.textContent = label;
-    svg.appendChild(element);
-  };
-  for (let value=0; value<=100; value+=20) {
-    svg.appendChild(layerElement('line',{x1:58,y1:y(value),x2:693,y2:y(value),class:'layer-grid'}));
-    text(49,y(value)+4,value,{'text-anchor':'end',class:'layer-axis'});
-  }
-  const step=maxX<=60?10:maxX<=150?50:100;
-  for (let value=0; value<=maxX; value+=step) text(x(value),263,value,{'text-anchor':'middle',class:'layer-axis'});
-  text(375,292,'Environment steps (k)',{'text-anchor':'middle',class:'layer-axis'});
-  text(14,137,'Success rate (%)',{'text-anchor':'middle',class:'layer-axis',transform:'rotate(-90 14 137)'});
-  let selected = null;
-  const elements = [];
-  const buttons = [];
-  function select(name) {
-    selected = selected === name ? null : name;
-    elements.forEach(item => item.element.classList.toggle('layer-muted', Boolean(selected) && item.name !== selected));
-    buttons.forEach(item => item.button.setAttribute('aria-pressed',String(item.name === selected)));
-  }
-  curves.forEach(curve => {
-    const group=layerElement('g',{'data-curve':curve.name});
-    const upper=curve.x.map((value,i)=>`${x(value)},${y(curve.high[i])}`);
-    const lower=curve.x.map((value,i)=>`${x(value)},${y(curve.low[i])}`).reverse();
-    group.appendChild(layerElement('polygon',{points:[...upper,...lower].join(' '),fill:curve.color,opacity:'.10'}));
-    group.appendChild(layerElement('polyline',{points:curve.x.map((value,i)=>`${x(value)},${y(curve.y[i])}`).join(' '),fill:'none',stroke:curve.color,'stroke-width':'2.2','stroke-dasharray':curve.dash?'7 5':'none','vector-effect':'non-scaling-stroke'}));
-    group.addEventListener('click',()=>select(curve.name));
-    svg.appendChild(group);elements.push({element:group,name:curve.name});
-    const button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed','false');
-    const swatch=document.createElement('span');swatch.style.backgroundColor=curve.color;button.append(swatch,document.createTextNode(curve.name));
-    button.addEventListener('click',()=>select(curve.name));legend.appendChild(button);buttons.push({button,name:curve.name});
-  });
-  chart.append(legend,svg);
-}
 const layerIndex = document.getElementById('layer-index');
-const layerComparison = document.querySelector('.layer-comparison');
-function showLayerComparison() {
-  layerComparison.replaceChildren();
-  ['2','28','29','60','79'].forEach(task => {
-    const panel = document.createElement('article');
-    panel.className = 'layer-task layer-comparison-panel';
-    panel.dataset.task = task;
-    const heading = document.createElement('h4');
-    heading.textContent = `Task ${task}`;
-    const detail = document.createElement('div');
-    detail.className = 'layer-detail';
-    detail.dataset.layer = layerIndex.value;
-    const chart = document.createElement('div');
-    chart.className = 'layer-chart';
-    detail.appendChild(chart);
-    panel.append(heading, detail);
-    layerComparison.appendChild(panel);
-    renderLayerChart(detail);
-  });
-}
-layerIndex.addEventListener('change', showLayerComparison);
-showLayerComparison();
+const layerFigure = document.getElementById('layer-original-figure');
+layerIndex.addEventListener('change', () => {
+  layerFigure.src = `assets/layers/layer-${layerIndex.value}.png`;
+  layerFigure.alt = `Learning curves for layer ${layerIndex.value} across five LIBERO tasks`;
+});
