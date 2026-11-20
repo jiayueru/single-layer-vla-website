@@ -62,3 +62,9 @@
 #cross-model .curve-legend button[aria-pressed=true]{background:#eaf2eb}
 
 .robot-final-legend{margin:0 0 10px}.robot-final-legend button{display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:999px;padding:7px 10px;background:transparent;color:#39473e;font:500 14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer}.robot-final-legend button[aria-pressed=true]{background:#e5f2e9;border-color:#b8d3bf}.robot-final-legend button:focus-visible{outline:2px solid #5a936d;outline-offset:2px}.robot-final-chart [data-robot-bar]{transition:opacity .18s}.robot-final-chart .robot-bar-dim{opacity:.15}
+
+/* Match the robot figures to their section background. */
+#real-robot .original-plot svg path[fill="#ffffff"],
+#real-robot .robot-final-chart svg > rect[fill="#fff"]{fill:var(--tinted)}
+#real-robot .curve-legend button{background:transparent;border-color:transparent}
+#real-robot .curve-legend button[aria-pressed=true]{background:#e5f2e9}
