@@ -68,3 +68,9 @@
 #real-robot .robot-final-chart svg > rect[fill="#fff"]{fill:var(--tinted)}
 #real-robot .curve-legend button{background:transparent;border-color:transparent}
 #real-robot .curve-legend button[aria-pressed=true]{background:#e5f2e9}
+
+/* Keep the real-robot section neutral and the evaluation chart compact. */
+#real-robot{background:#fafbf9}
+#real-robot .original-plot svg path[fill="#ffffff"],
+#real-robot .robot-final-chart svg > rect[fill="#fff"]{fill:#fafbf9}
+#real-robot .robot-final-chart{max-width:800px}
