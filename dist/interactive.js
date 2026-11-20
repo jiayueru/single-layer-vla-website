@@ -48,9 +48,16 @@ attentionMap.addEventListener('click', event => {
   const measured = Math.min(17, Math.floor((x - attentionColumns[column]) / width * 18));
   const layer = row.layers === 1 ? null : 17 - Math.min(17, Math.floor((y - row.top) / row.height * 18));
   const top = row.top + (layer === null ? 0 : (17 - layer) * row.height / 18);
+  const selectedHeight = row.height / row.layers;
+  const rowLeft = attentionColumns[0];
+  const rowRight = attentionColumns[3] + width;
+  const dimTop = attentionMap.querySelector('.attention-dim-top');
+  const dimBottom = attentionMap.querySelector('.attention-dim-bottom');
+  Object.assign(dimTop.style, {display:'block', left:`${rowLeft * 100}%`, top:`${attentionRows[0].top * 100}%`, width:`${(rowRight - rowLeft) * 100}%`, height:`${(top - attentionRows[0].top) * 100}%`});
+  Object.assign(dimBottom.style, {display:'block', left:`${rowLeft * 100}%`, top:`${(top + selectedHeight) * 100}%`, width:`${(rowRight - rowLeft) * 100}%`, height:`${(attentionRows[2].top + attentionRows[2].height - top - selectedHeight) * 100}%`});
   Object.assign(attentionSelection.style, {
-    display:'block', left:`${(attentionColumns[column] + measured * width / 18) * 100}%`,
-    top:`${top * 100}%`, width:`${width / 18 * 100}%`, height:`${row.height / row.layers * 100}%`
+    display:'block', left:`${rowLeft * 100}%`, top:`${top * 100}%`,
+    width:`${(rowRight - rowLeft) * 100}%`, height:`${selectedHeight * 100}%`
   });
   attentionInfo.textContent = `${attentionGroups[column]} · ${layer === null ? 'Full FT' : `${row.name} updated layer ${layer}`} · measured layer ${measured}`;
 });
