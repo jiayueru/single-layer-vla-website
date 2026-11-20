@@ -26,3 +26,31 @@ plots.forEach(plot => {
     });
   });
 });
+
+const attentionMap = document.querySelector('.attention-map');
+const attentionInfo = document.querySelector('.attention-info');
+const attentionSelection = document.querySelector('.attention-selection');
+const attentionGroups = ['Base image', 'Left wrist', 'Language', 'Action'];
+const attentionColumns = [0.0794, 0.2943, 0.5090, 0.7241];
+const attentionRows = [
+  {top:0.0564, height:0.3688, name:'Action Expert', layers:18},
+  {top:0.4364, height:0.3688, name:'Gemma Expert', layers:18},
+  {top:0.8166, height:0.0595, name:'Full FT', layers:1}
+];
+attentionMap.addEventListener('click', event => {
+  const bounds = attentionMap.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width;
+  const y = (event.clientY - bounds.top) / bounds.height;
+  const width = 0.1883;
+  const column = attentionColumns.findIndex(left => x >= left && x < left + width);
+  const row = attentionRows.find(item => y >= item.top && y < item.top + item.height);
+  if (column < 0 || !row) return;
+  const measured = Math.min(17, Math.floor((x - attentionColumns[column]) / width * 18));
+  const layer = row.layers === 1 ? null : 17 - Math.min(17, Math.floor((y - row.top) / row.height * 18));
+  const top = row.top + (layer === null ? 0 : (17 - layer) * row.height / 18);
+  Object.assign(attentionSelection.style, {
+    display:'block', left:`${(attentionColumns[column] + measured * width / 18) * 100}%`,
+    top:`${top * 100}%`, width:`${width / 18 * 100}%`, height:`${row.height / row.layers * 100}%`
+  });
+  attentionInfo.textContent = `${attentionGroups[column]} · ${layer === null ? 'Full FT' : `${row.name} updated layer ${layer}`} · measured layer ${measured}`;
+});
