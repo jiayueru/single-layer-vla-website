@@ -38,3 +38,20 @@
 #cross-model .original-plot svg path[fill="#ffffff"]{fill:#f0f7f1}
 #cross-model .curve-legend button{background:transparent;border-color:transparent}
 #cross-model .curve-legend button[aria-pressed=true]{background:#dceee0;border-color:transparent}
+
+/* Consistent typography and spacing throughout the research page. */
+.section-head h2{font-size:clamp(25px,2.3vw,28px);line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.section-head p{font-size:15px;line-height:1.65;color:#627269}
+.curve-row-title,.layer-explorer-head h3,.analysis-block h3,.robot-final-chart figcaption{font-family:inherit;font-size:20px;font-weight:600;line-height:1.35;color:#254a35}
+.curve-row-title{margin:32px 0 16px}
+.analysis-block h3{margin:0 0 12px}
+.analysis-block>p,.findings,.body-copy,.method-text>p,.method-text li,.task-grid p{font-size:16px;line-height:1.75;color:#405148}
+.research-figure figcaption,.layer-curves-explorer .layer-data-note,.attention-info{font-size:14px;line-height:1.6;color:#586a5d}
+.robot-final-chart figcaption{font-size:20px;font-weight:600;color:#254a35;line-height:1.35}
+.curve-legend button,.layer-picker,.layer-picker select,.robot-final-legend{font-family:inherit;font-size:14px;line-height:1.4}
+.original-interactive{margin:28px auto 40px}
+.layer-curves-explorer{margin:36px auto 46px}
+.task-grid h3,.demo-item h3{font-size:17px;font-weight:600;line-height:1.4;color:#254a35}
+@media(max-width:800px){.section{padding:42px 0}.layer-explorer-head{flex-wrap:wrap}.robot-final-legend{gap:10px 16px}.research-figure figcaption{text-align:center}}
+@media(max-width:480px){.curve-legend{gap:5px}.curve-legend button{font-size:13px;padding:7px 9px}.layer-curves-explorer{padding:0}.layer-explorer-head{align-items:flex-start}.section-head h2{font-size:25px}}
+.robot-final-chart svg{font-family:"DejaVu Sans Mono",monospace}
