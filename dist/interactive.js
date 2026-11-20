@@ -69,3 +69,14 @@ layerIndex.addEventListener('change', () => {
   layerFigure.src = `assets/layers/layer-${layerIndex.value}.png`;
   layerFigure.alt = `Learning curves for layer ${layerIndex.value} across five LIBERO tasks`;
 });
+
+const robotFinal = document.querySelector('.robot-final-chart');
+if (robotFinal) {
+  const buttons = [...robotFinal.querySelectorAll('[data-robot-method]')];
+  const bars = [...robotFinal.querySelectorAll('[data-robot-bar]')];
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const selected = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.robotMethod;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.robotMethod === selected)));
+    bars.forEach(bar => bar.classList.toggle('robot-bar-dim', selected !== null && bar.dataset.robotBar !== selected));
+  }));
+}
