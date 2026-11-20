@@ -31,3 +31,10 @@
 #cross-model .original-plot svg path[fill="#ffffff"]{fill:#f0f7f1}
 
 .robot-final-chart{max-width:1000px;margin:35px auto}.robot-final-chart figcaption{font-size:18px;font-weight:600;color:#254a35;margin-bottom:16px}.robot-final-chart svg{display:block;width:100%;height:auto;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.robot-final-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;font-size:14px;color:#39473e}.robot-final-legend span{display:inline-flex;align-items:center;gap:7px}.robot-final-legend i{width:14px;height:14px;border-radius:2px;display:inline-block}
+
+/* Keep the comparison on one continuous, softly tinted background. */
+#cross-model{background:#f0f7f1}
+#cross-model .original-interactive{background:transparent;box-shadow:none;border-radius:0}
+#cross-model .original-plot svg path[fill="#ffffff"]{fill:#f0f7f1}
+#cross-model .curve-legend button{background:transparent;border-color:transparent}
+#cross-model .curve-legend button[aria-pressed=true]{background:#dceee0;border-color:transparent}
