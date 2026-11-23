@@ -1,3 +1,23 @@
+// Present each real-robot task in its own aligned panel while retaining the original vector artwork.
+const robotPlot = document.querySelector('.original-interactive[data-plot="robot"]');
+if (robotPlot) {
+  const source = robotPlot.querySelector('.original-plot svg');
+  const original = robotPlot.querySelector('.original-plot');
+  const headings = robotPlot.querySelector('.robot-task-headings');
+  if (source && original && headings) {
+    const grid = document.createElement('div');
+    grid.className = 'robot-task-plot-grid';
+    ['Scissors manipulation','Screw insertion','Box opening'].forEach((name, i) => {
+      const card = document.createElement('div'); card.className = 'robot-task-plot';
+      const title = document.createElement('h4'); title.textContent = name;
+      const body = document.createElement('div'); body.className = 'original-plot';
+      const svg = source.cloneNode(true); svg.setAttribute('viewBox', `${i * 172.1713} 0 172.1713 198.75`);
+      svg.setAttribute('width', '172.1713'); svg.setAttribute('height', '198.75');
+      body.append(svg); card.append(title, body); grid.append(card);
+    });
+    headings.replaceWith(grid); original.remove();
+  }
+}
 const plots = document.querySelectorAll('.original-interactive');
 function rgb(hex) { return [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)); }
 function matchColor(element, color) {
@@ -13,7 +33,21 @@ plots.forEach(plot => {
   const graphics = [...plot.querySelectorAll('.original-plot path,.original-plot polygon,.original-plot polyline,.original-plot use')];
   graphics.forEach(element => {
     const method = buttons.find(button => matchColor(element, button.dataset.color));
-    if (method) { element.style.cursor = 'pointer'; element.addEventListener('click', () => method.click()); }
+    if (method) {
+      element.style.cursor = 'pointer';
+      element.addEventListener('click', () => method.click());
+      if (plot.dataset.plot === 'robot' && element.tagName.toLowerCase() === 'path' && element.getAttribute('stroke')) {
+        const hit = element.cloneNode(false);
+        hit.removeAttribute('id');
+        hit.setAttribute('stroke', 'transparent');
+        hit.setAttribute('stroke-width', '8');
+        hit.setAttribute('fill', 'none');
+        hit.style.pointerEvents = 'stroke';
+        hit.style.cursor = 'pointer';
+        hit.addEventListener('click', () => method.click());
+        element.parentNode.appendChild(hit);
+      }
+    }
   });
   buttons.forEach(button => {
     button.addEventListener('click', () => {
@@ -22,6 +56,7 @@ plots.forEach(plot => {
       graphics.forEach(element => {
         const isMethod = buttons.some(item => matchColor(element,item.dataset.color));
         element.classList.toggle('dimmed-method',Boolean(selected) && isMethod && !matchColor(element,selected));
+        element.classList.toggle('selected-method', Boolean(selected) && matchColor(element,selected));
       });
     });
   });
@@ -63,13 +98,6 @@ attentionMap.addEventListener('click', event => {
 });
 
 
-const layerIndex = document.getElementById('layer-index');
-const layerFigure = document.getElementById('layer-original-figure');
-layerIndex.addEventListener('change', () => {
-  layerFigure.src = `assets/layers/layer-${layerIndex.value}.png`;
-  layerFigure.alt = `Learning curves for layer ${layerIndex.value} across five LIBERO tasks`;
-});
-
 const robotFinal = document.querySelector('.robot-final-chart');
 if (robotFinal) {
   const buttons = [...robotFinal.querySelectorAll('[data-robot-method]')];
@@ -77,6 +105,22 @@ if (robotFinal) {
   buttons.forEach(button => button.addEventListener('click', () => {
     const selected = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.robotMethod;
     buttons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.robotMethod === selected)));
-    bars.forEach(bar => bar.classList.toggle('robot-bar-dim', selected !== null && bar.dataset.robotBar !== selected));
+    bars.forEach(bar => {
+      bar.classList.toggle('robot-bar-dim', selected !== null && bar.dataset.robotBar !== selected);
+      bar.classList.toggle('robot-bar-selected', selected !== null && bar.dataset.robotBar === selected);
+    });
   }));
+  bars.forEach(bar => {
+    const button = buttons.find(item => item.dataset.robotMethod === bar.dataset.robotBar);
+    if (!button) return;
+    bar.setAttribute('tabindex', '0');
+    bar.setAttribute('role', 'button');
+    const title = bar.querySelector('title');
+    bar.setAttribute('aria-label', title?.textContent || button.textContent.trim());
+    if (title) title.remove();
+    bar.addEventListener('click', () => button.click());
+    bar.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); button.click(); }
+    });
+  });
 }

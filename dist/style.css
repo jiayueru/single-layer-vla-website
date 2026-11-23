@@ -89,3 +89,74 @@
 #cross-model .curve-legend button{border:1px solid #d3e0d6;background:#fff}
 #cross-model .curve-legend button[aria-pressed=true]{background:#eaf2eb;border-color:#83ab8e}
 .original-interactive[data-plot="module"]{max-width:660px}
+.robot-training-videos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.robot-training-videos video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#141b16;border-radius:10px}
+@media(max-width:800px){.robot-training-videos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.robot-training-videos{grid-template-columns:1fr}}
+.robot-video-heading{text-align:center;font-size:18px;font-weight:600;color:#254a35;margin:30px 0 16px}
+.robot-training-videos{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.robot-training-videos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.robot-training-videos{grid-template-columns:1fr}}
+#real-robot .original-interactive[data-plot="robot"],#real-robot .robot-final-chart{max-width:1120px;margin-left:auto;margin-right:auto}
+.robot-chart-heading{text-align:center;font-size:20px;font-weight:600;line-height:1.35;color:#254a35;margin:0 0 14px}
+#real-robot .original-plot .selected-method[stroke]{stroke-width:1.4;opacity:1}
+.robot-final-chart [data-robot-bar]{cursor:pointer;transition:opacity .18s,filter .18s}
+.robot-final-chart .robot-bar-selected{filter:drop-shadow(0 2px 3px rgba(34,78,48,.25))}
+.robot-final-chart [data-robot-bar]:focus-visible{outline:2px solid #5a936d;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.robot-final-chart [data-robot-bar]{transition:none}}
+/* Subtle highlighting keeps the original paper figures visually intact. */
+#real-robot .curve-legend button,#real-robot .robot-final-legend button{border:0;background:transparent;border-radius:0;padding:6px 8px;transition:opacity .18s,color .18s}
+#real-robot .curve-legend button[aria-pressed=true],#real-robot .robot-final-legend button[aria-pressed=true]{background:transparent;color:#203b2a;font-weight:600}
+#real-robot .curve-legend:has(button[aria-pressed=true]) button[aria-pressed=false],#real-robot .robot-final-legend:has(button[aria-pressed=true]) button[aria-pressed=false]{opacity:.48}
+#real-robot .original-plot .dimmed-method{opacity:.25!important}
+#real-robot .original-plot .selected-method[stroke]{stroke-width:.9;opacity:1}
+#real-robot .robot-final-chart .robot-bar-dim{opacity:.25}
+#real-robot .robot-final-chart .robot-bar-selected{filter:none}
+.layer-chart-frame{display:flex;align-items:stretch;gap:8px;width:100%}.layer-chart-y{writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;display:flex;justify-content:center;color:#263c2e}.layer-chart-main{min-width:0;flex:1}.layer-chart-panels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.layer-chart-panels svg{width:100%;height:auto;overflow:visible}.lc-title{font-size:15px;fill:#263c2e;font-weight:600}.lc-tick{font-size:12px;fill:#425449}.lc-grid{stroke:#e4e9e4;stroke-width:.6}.lc-axis{fill:none;stroke:#65756a;stroke-width:1}.lc-series{cursor:pointer;transition:opacity .18s}.lc-series.lc-dim{opacity:.2}.layer-chart-x{text-align:center;color:#263c2e;font-size:14px;margin-top:5px}.layer-method-legend{margin:12px 0 0}.layer-method-legend button{background:transparent;border-color:transparent}.layer-method-legend button[aria-pressed=true]{background:transparent;border-color:transparent;font-weight:600}@media(max-width:700px){.layer-chart-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.layer-chart-y{font-size:13px}}
+
+.layer-original{display:block;overflow:visible}
+/* Keep chart selections clean while retaining keyboard focus indicators. */
+#real-robot .robot-final-chart [data-robot-bar]:focus:not(:focus-visible),
+#real-robot .curve-legend button:focus:not(:focus-visible),
+#real-robot .robot-final-legend button:focus:not(:focus-visible){outline:none}
+#real-robot .robot-final-legend button[aria-pressed=true]{border-color:transparent;box-shadow:none}
+#real-robot .robot-task-headings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1120px;margin:0 auto 8px;text-align:center;color:#254a35;font-size:16px;font-weight:600}
+#real-robot .original-interactive[data-plot="robot"] .original-plot{width:100%}
+@media(max-width:600px){#real-robot .robot-task-headings{font-size:11px;gap:4px}}
+.video-speed{display:inline-block;font-size:.72em;font-weight:500;color:#718579;vertical-align:middle;margin-left:4px}
+#real-robot .robot-task-plot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1120px;margin:0 auto}
+#real-robot .robot-task-plot{min-width:0;overflow:hidden}
+#real-robot .robot-task-plot h4{margin:0 0 10px;text-align:center;color:#254a35;font-size:17px;font-weight:600;line-height:1.4}
+#real-robot .robot-task-plot .original-plot svg{display:block;width:100%;height:auto}
+@media(max-width:600px){#real-robot .robot-task-plot-grid{grid-template-columns:1fr;max-width:520px;gap:20px}}
+.video-speed{font-size:.82em;font-weight:600;color:#3d6850;margin-left:5px;white-space:nowrap}
+#real-robot .robot-training-videos video{background:transparent;object-fit:cover}
+#real-robot .robot-training-videos video{aspect-ratio:4/3;object-fit:contain}
+#real-robot .robot-training-videos .demo-placeholder{aspect-ratio:4/3}
+#real-robot .robot-training-videos video{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:transparent}
+#real-robot .robot-training-videos .video-frame{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:transparent}
+#real-robot .robot-training-videos .video-frame video{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+#real-robot .robot-training-videos .training-frame video{transform:scale(1.025)}
+#real-robot .robot-training-videos .demo-placeholder{aspect-ratio:16/9}
+#real-robot .robot-training-videos .video-frame,#real-robot .robot-training-videos .demo-placeholder{aspect-ratio:1.74}
+#real-robot .robot-training-videos .training-frame video{transform:none}
+#real-robot .robot-training-videos .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+#real-robot .robot-training-videos .video-frame video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transform:none}
+#real-robot .robot-training-videos .demo-placeholder{aspect-ratio:16/9}
+#real-robot .robot-training-videos .video-frame:not(.training-frame) video{object-fit:contain}
+#real-robot .robot-training-videos .video-frame,
+#real-robot .robot-training-videos .demo-placeholder{aspect-ratio:4/3}
+#real-robot .robot-training-videos .training-frame video{object-fit:cover;object-position:center}
+#real-robot .robot-training-videos .video-frame:not(.training-frame) video{object-fit:contain}
+.hero .authors{margin:24px auto 6px;color:#294b36;font-size:17px;line-height:1.9;font-weight:500}.hero .authors sup{font-size:.7em}.author-affiliations{margin:0;color:#5a6b5e;font-size:14px}.author-equal{margin:5px 0 0;color:#7a887d;font-size:12px}
+/* The task names above the training row label the same columns below. */
+#real-robot .robot-training-videos[aria-label="Evaluation videos"] .demo-item > h3{display:none}
+
+/* Match the proportions and typography of the five-task figure above. */
+.layer-curves-explorer{max-width:1120px}.layer-chart-frame{gap:0}.layer-chart-y,.layer-chart-x{font:14px "DejaVu Sans Mono",monospace;color:#222}.layer-chart-panels{gap:0}.layer-chart-panels svg{font-family:"DejaVu Sans Mono",monospace}.lc-title{font-size:10px;font-weight:400;fill:#222}.lc-tick{font-size:9px;fill:#222}.lc-grid{stroke:transparent}.lc-axis{stroke:#444;stroke-width:.8}.layer-chart-x{margin-top:2px}.layer-method-legend{margin:8px 0 0}
+
+@font-face{font-family:PaperMono;src:url("assets/lmmono10-regular.otf") format("opentype");font-display:swap}.layer-curves-explorer{max-width:1120px}.layer-exact-plot svg{display:block;width:100%;height:auto;font-family:PaperMono,monospace}.layer-exact-plot .layer-title{font-size:19px;fill:#222}.layer-exact-plot .layer-tick{font-size:15px;fill:#222}.layer-exact-plot .layer-axis-label{font-size:17px;fill:#222}.layer-axes{fill:none;stroke:#333;stroke-width:.6}.layer-series{cursor:pointer;transition:opacity .18s}.layer-series.layer-dim{opacity:.08}.layer-original .layer-method-legend{margin:0 0 14px}
+
+.module-legend-break{flex-basis:100%;height:0}
+
+.project-video-section{padding-top:24px}.project-video-wrap{max-width:680px;margin:0 auto}.project-video-wrap video{display:block;width:100%;height:auto;border-radius:10px;background:#101712}
