@@ -160,3 +160,18 @@
 .module-legend-break{flex-basis:100%;height:0}
 
 .project-video-section{padding-top:24px}.project-video-wrap{max-width:680px;margin:0 auto}.project-video-wrap video{display:block;width:100%;height:auto;border-radius:10px;background:#101712}
+
+/* Center the layer explorer and give every method control the same outline. */
+.layer-explorer-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.layer-explorer-head .layer-picker{display:inline-flex;align-items:center;justify-content:center}
+.layer-original .layer-method-legend button{border:1px solid #d5dfea;background:#fff;border-radius:999px;transition:border-color .18s,background-color .18s,box-shadow .18s}
+.layer-original .layer-method-legend button:hover{border-color:#8caed5}
+.layer-original .layer-method-legend button[aria-pressed=true]{border-color:#3979c7;background:#eef5ff;box-shadow:0 0 0 1px #3979c7;font-weight:600}
+.layer-original .layer-method-legend button:focus-visible,.layer-picker select:focus-visible{outline:2px solid #3979c7;outline-offset:2px}
+@media(max-width:480px){.layer-explorer-head{align-items:center}}
+.policy-plot svg{display:block;width:100%;height:auto}.policy-plot [id^="policy-line-"],.policy-plot [id^="policy-band-"]{transition:opacity .18s}.policy-plot .policy-muted{opacity:.08!important}.policy-legend{margin:0 auto 14px}@media(prefers-reduced-motion:reduce){.policy-plot [id^="policy-"]{transition:none}}
+/* Avoid the browser focus rectangle around clicked SVG curves. */
+.layer-exact-plot .layer-series:focus{outline:none}
+
+/* Project resource links */
+.project-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:22px auto 0}.project-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 17px;border-radius:999px;background:#243a31;color:#fff;text-decoration:none;font-size:14px;font-weight:600;line-height:1;transition:background-color .18s,transform .18s}.project-link svg{display:block;width:18px;height:18px;flex:none}.project-link[href]:hover{background:#365c46;transform:translateY(-1px)}.project-link[href]:focus-visible{outline:2px solid #518b69;outline-offset:3px}.project-link.is-pending{background:#e9eeeb;color:#7b8a81;cursor:default}
